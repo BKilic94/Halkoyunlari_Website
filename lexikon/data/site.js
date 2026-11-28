@@ -41,6 +41,9 @@ HD.site = {
     "20.13": [43.10, 40.60], "20.14": [41.82, 41.18]
   },
 
+  /* Yöreler, deren Kartenbeschriftung links vom Punkt steht (vermeidet Überschneidungen) */
+  regionLabelLeft: ["20.4"],
+
   /* Auf der Karte hervorgehobene Provinzen je Yöre (Namen wie in data/map.js) */
   regionProvinces: {
     "20.1": ["Bitlis"], "20.2": ["Erzurum"], "20.3": ["Bingöl"], "20.4": ["Elazığ"],

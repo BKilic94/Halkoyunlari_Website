@@ -7,7 +7,6 @@
   var WELCOME_IMG = "assets/img/hosgeldiniz.jpg";
 
   function T(node) { return esc(C.title(node)); }
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
 
   /* ---------- Platzhalter ---------- */
   var IMG_ICON =
@@ -45,7 +44,6 @@
   function home() {
     var chapters = HD.structure.chapters;
     var regionsCh = C.byNumber[HD.site.regionsChapter];
-    var formsCh = C.byNumber[HD.site.featuredForms];
     var regions = C.subpagesOf(regionsCh);
     var bookTitle = C.title(HD.structure.book);
     var words = bookTitle.split(" ");
@@ -56,62 +54,18 @@
     html +=
       '<section class="hero">' +
       '<div class="container hero__copy">' +
-      '<p class="eyebrow reveal">' + esc(t("siteKicker")) + "</p>" +
       '<h1 class="hero__title reveal">' +
       words.slice(0, 2).map(function (w) { return "<span>" + esc(w) + "</span>"; }).join(" ") +
       ' <span class="hero__accent">' + esc(words.slice(2).join(" ")) + "</span></h1>" +
-      '<p class="hero__lead reveal">' + esc(t("heroLead")) + "</p>" +
-      '<p class="hero__by reveal">' + esc(t("preparedBy")) + " · " + esc(HD.structure.book.author) + "</p>" +
+      '<p class="hero__by reveal"><span class="hero__by-label">' + esc(t("preparedBy")) + "</span>" +
+      '<span class="hero__by-name">' + esc(HD.structure.book.author) + "</span></p>" +
       '<div class="hero__cta reveal">' +
       '<a class="btn btn--primary" href="' + C.href.toc() + '">' + esc(t("ctaToc")) + arrow() + "</a>" +
-      '<button class="btn btn--ghost" type="button" data-search-open>' + esc(t("ctaSearch")) + "</button>" +
       '<a class="btn btn--ghost" href="' + C.href.intro() + '">' + arrow("left") + esc(t("introBack")) + "</a>" +
       "</div></div>" +
-      '<div class="hero__media" data-hero-media><figure class="hero-img">' +
-      '<img src="' + WELCOME_IMG + '" width="1672" height="941" alt="' + esc(t("introImageAlt")) + '" fetchpriority="high">' +
-      "</figure></div>" +
       "</section>";
 
     html += frontMatter();
-
-    /* Kennzahlen */
-    html +=
-      '<section class="stats container">' +
-      stat(chapters.length, t("statChapters")) +
-      stat(regions.length, t("statRegions")) +
-      stat(C.all.length, t("statHeadings")) +
-      "</section>";
-
-    /* Struktur als Scroll-Erzählung */
-    html +=
-      '<section class="story" data-story>' +
-      '<div class="container">' +
-      '<header class="section-head reveal"><h2>' + esc(t("sectionStructure")) + "</h2>" +
-      "<p>" + esc(t("sectionStructureLead")) + "</p></header>" +
-      '<div class="story__grid">' +
-      '<div class="story__sticky" aria-hidden="true"><div class="story__visual">' +
-      '<figure class="story-img"><span class="story-img__bg" style="background-image:url(' + WELCOME_IMG + ')"></span>' +
-      '<img src="' + WELCOME_IMG + '" width="1672" height="941" alt="" loading="lazy"></figure>' +
-      '<span class="story__index" data-story-index>01</span>' +
-      '<span class="story__caption" data-story-caption>' + esc(C.title(HD.site.groups[0])) + "</span>" +
-      "</div></div>" +
-      '<div class="story__steps">' +
-      HD.site.groups.map(function (g, i) {
-        return '<article class="story__step" data-step="' + i + '" data-step-title="' + esc(C.title(g)) + '">' +
-          '<p class="eyebrow">' + pad(i + 1) + " / " + pad(HD.site.groups.length) + "</p>" +
-          "<h3>" + esc(C.title(g)) + "</h3>" +
-          '<ol class="chapter-list">' +
-          g.chapters.map(function (num) {
-            var ch = C.byNumber[num];
-            var sub = C.countDescendants(ch);
-            return '<li><a href="' + C.href.node(ch) + '"><span class="num">' + esc(ch.number) + "</span>" +
-              '<span class="chapter-list__title"' + C.titleLangAttr(ch) + ">" + T(ch) + "</span>" +
-              (sub ? '<span class="chapter-list__meta">' + esc(t("subheadings", { n: sub })) + "</span>" : "") +
-              arrow() + "</a></li>";
-          }).join("") +
-          "</ol></article>";
-      }).join("") +
-      "</div></div></div></section>";
 
     /* Alle Kapitel wie im Inhaltsverzeichnis */
     html +=
@@ -125,31 +79,11 @@
       '<div class="reveal">' + tree(chapters, { open: function () { return false; } }) + "</div>" +
       "</section>";
 
-    /* Dansformen als horizontale Reihe */
-    html +=
-      '<section class="rail-section">' +
-      '<div class="container"><header class="section-head section-head--row reveal">' +
-      '<div><p class="eyebrow">' + esc(t("chapter")) + " " + esc(formsCh.number) + "</p>" +
-      "<h2>" + esc(t("sectionForms")) + "</h2></div>" +
-      '<div class="rail-controls">' +
-      '<button class="icon-btn" type="button" data-rail-prev aria-label="' + esc(t("prev")) + '">' + arrow("left") + "</button>" +
-      '<button class="icon-btn" type="button" data-rail-next aria-label="' + esc(t("next")) + '">' + arrow() + "</button>" +
-      "</div></header></div>" +
-      '<div class="rail" data-rail tabindex="0">' +
-      C.subpagesOf(formsCh).map(function (f) {
-        return '<a class="rail-card" href="' + C.href.node(f) + '">' + media(f, "4x5") +
-          '<span class="rail-card__num">' + esc(f.number) + "</span>" +
-          '<span class="rail-card__title"' + C.titleLangAttr(f) + ">" + T(f) + "</span></a>";
-      }).join("") +
-      "</div></section>";
-
     /* Yöreler */
     html +=
       '<section class="regions container">' +
-      '<header class="section-head reveal"><p class="eyebrow">' + esc(t("chapter")) + " " + esc(regionsCh.number) + "</p>" +
-      "<h2>" + esc(t("sectionRegions")) + "</h2><p>" + esc(t("sectionRegionsLead")) + "</p></header>" +
-      regionMap(regions) +
-      '<div class="card-grid">' + regions.map(card).join("") + "</div>" +
+      '<header class="section-head reveal"><h2>' + esc(t("sectionRegions")) + "</h2></header>" +
+      atlas(regions) +
       "</section>";
 
     return html;
@@ -338,12 +272,24 @@
     if (!f) return "";
     var lang = HD.front[C.state.lang] ? "" : ' lang="' + HD.site.defaultLang + '"';
     var p = f.portrait;
-    return '<section class="author container"' + lang + ">" +
+    var notice = f.notice ? '<section class="notice"' + lang + ">" +
+      '<div class="kilim-band" aria-hidden="true"></div>' +
+      '<div class="container notice__stage">' +
+      '<div class="notice__inner reveal">' +
+      '<svg class="notice__emblem" viewBox="0 0 32 32" aria-hidden="true">' +
+      '<path d="M16 1 31 16 16 31 1 16Z" fill="currentColor"/><path d="M16 8 24 16 16 24 8 16Z" fill="var(--bg-raised)"/>' +
+      '<path d="M16 12.5 19.5 16 16 19.5 12.5 16Z" fill="currentColor"/></svg>' +
+      '<h2 class="notice__title">' + esc(f.notice.title) + "</h2>" +
+      '<span class="notice__rule" aria-hidden="true"></span>' +
+      f.notice.paragraphs.map(function (para) { return "<p>" + rich(para) + "</p>"; }).join("") +
+      "</div></div>" +
+      '<div class="kilim-band" aria-hidden="true"></div>' +
+      "</section>" : "";
+    return notice +
+      '<section class="author container"' + lang + ">" +
       '<figure class="author__portrait reveal"><img src="' + esc(p.src) + '" width="' + p.width + '" height="' + p.height +
       '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async"></figure>' +
       '<div class="author__text">' +
-      '<p class="eyebrow reveal">' + esc(t("preparedBy")) + "</p>" +
-      '<h2 class="reveal">' + esc(f.author) + "</h2>" +
       f.bio.map(function (para) { return '<p class="author__bio reveal">' + rich(para) + "</p>"; }).join("") +
       "</div></section>" +
       '<section class="preface"' + lang + ">" +
@@ -357,73 +303,105 @@
       "</div></section>";
   }
 
-  function stat(n, label) {
-    return '<div class="stat reveal"><span class="stat__num" data-count="' + n + '">' + n + "</span>" +
-      '<span class="stat__label">' + esc(label) + "</span></div>";
-  }
+  /* Interaktive Türkei-Karte (SVG aus data/map.js); Bedienung in assets/js/map.js */
+  function atlas(regions) {
+    var M = HD.mapData;
+    if (!M) return "";
+    var W = M.w, H = M.h, P = M.proj;
+    function xy(geo) { return [(geo[0] - P.lon0) * P.kx, (P.lat1 - geo[1]) * P.ky]; }
+    function f1(n) { return n.toFixed(1); }
 
-  /* Türkei-Karte (data/map.js) mit den Yöre-Einträgen; Bedienung in assets/js/map.js */
-  function regionMap(regions) {
-    var M = HD.mapData, P = M.proj, lang = C.state.lang;
-    function xy(geo) { return [((geo[0] - P.lon0) * P.kx).toFixed(1), ((P.lat1 - geo[1]) * P.ky).toFixed(1)]; }
-    var regionOf = {};
+    var provRegion = {}, tips = {}, shortNames = {};
     regions.forEach(function (r) {
-      (HD.site.regionProvinces[r.number] || []).forEach(function (name) { regionOf[name] = r.number; });
+      tips[r.number] = C.title(r);
+      shortNames[C.title(r).split(" ")[0]] = true;
+      (HD.site.regionProvinces[r.number] || []).forEach(function (name) { provRegion[name] = r.number; });
     });
 
-    var provinces = M.provinces.map(function (p) {
-      var reg = regionOf[p.name];
+    /* Gradnetz alle 2° */
+    var grid = "";
+    for (var lon = 26; lon < 46; lon += 2) {
+      var gx = f1(xy([lon, 0])[0]);
+      grid += "M" + gx + " -60V" + (H + 60);
+    }
+    for (var lat = 36; lat < 43; lat += 2) {
+      var gy = f1(xy([0, lat])[1]);
+      grid += "M-60 " + gy + "H" + (W + 60);
+    }
+
+    var provs = M.provinces.map(function (p) {
+      var reg = provRegion[p.name];
       return '<path class="atlas__prov' + (reg ? " is-region" : "") + '" d="' + p.d + '" data-prov="' + esc(p.name) + '"' +
-        (reg ? ' data-region="' + esc(reg) + '"' : "") + "/>";
+        (reg ? ' data-region="' + reg + '"' : "") + "/>";
     }).join("");
 
-    var labels = M.provinces.map(function (p) {
+    var provNames = M.provinces.filter(function (p) { return !shortNames[p.name]; }).map(function (p) {
       return '<text class="atlas__pname" x="' + p.x + '" y="' + p.y + '">' + esc(p.name) + "</text>";
-    }).join("") + HD.site.mapLabels.map(function (l) {
-      var c = xy(l.at);
-      return '<text class="atlas__label atlas__label--' + l.kind + '" x="' + c[0] + '" y="' + c[1] + '"' +
-        (l.anchor ? ' text-anchor="' + l.anchor + '" style="text-anchor:' + l.anchor + '"' : "") + ">" +
-        esc(l.name[lang] || l.name.tr) + "</text>";
     }).join("");
 
-    var markers = regions.map(function (r) {
+    var labels = (HD.site.mapLabels || []).map(function (l) {
+      var p = xy(l.at);
+      return '<text class="atlas__lbl atlas__lbl--' + l.kind + '" x="' + f1(p[0]) + '" y="' + f1(p[1]) + '"' +
+        ' text-anchor="' + (l.anchor || "middle") + '">' + esc(C.title(l.name)) + "</text>";
+    }).join("");
+
+    var markers = regions.map(function (r, i) {
       var geo = HD.site.regionGeo[r.number];
       if (!geo) return "";
-      var c = xy(geo);
-      return '<a class="atlas__marker" href="' + C.href.node(r) + '" data-region="' + esc(r.number) + '" data-x="' + c[0] + '" data-y="' + c[1] +
-        '" transform="translate(' + c[0] + " " + c[1] + ')" aria-label="' + esc(C.title(r)) + '">' +
-        '<g class="atlas__pin"><circle class="atlas__halo" r="13"/><circle class="atlas__dot" r="7"/></g></a>';
+      var p = xy(geo);
+      var end = p[0] > W * 0.82 || (HD.site.regionLabelLeft || []).indexOf(r.number) >= 0;
+      var short = C.title(r).split(" ")[0];
+      return '<a class="atlas__marker" href="' + C.href.node(r) + '" data-region="' + r.number + '"' +
+        ' transform="translate(' + f1(p[0]) + " " + f1(p[1]) + ')" aria-label="' + T(r) + '">' +
+        '<g class="atlas__pin" style="--i:' + i + '">' +
+        '<circle class="atlas__pulse" r="7"/>' +
+        '<circle class="atlas__halo" r="12"/>' +
+        '<circle class="atlas__dot" r="6.5"/>' +
+        '<text class="atlas__name" x="' + (end ? -13 : 13) + '" y="4.5"' + (end ? ' text-anchor="end"' : "") +
+        C.titleLangAttr(r) + ">" + esc(short) + "</text>" +
+        "</g></a>";
     }).join("");
 
-    var tips = {};
-    regions.forEach(function (r) { tips[r.number] = C.title(r); });
+    var icon = function (d) {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+    };
+    var btn = function (attr, label, d) {
+      return '<button class="atlas__btn" type="button" ' + attr + ' aria-label="' + esc(label) + '" title="' + esc(label) + '">' +
+        icon(d) + "</button>";
+    };
 
     return '<div class="atlas reveal" data-atlas data-tips="' + esc(JSON.stringify(tips)) + '">' +
       '<div class="atlas__stage" data-atlas-stage>' +
-      '<svg class="atlas__svg" viewBox="0 0 ' + M.w + " " + M.h + '" style="--ratio:' + (M.w / M.h).toFixed(4) + '" role="group" aria-label="' + esc(t("mapLabel")) + '">' +
-      '<rect class="atlas__sea" width="' + M.w + '" height="' + M.h + '"/>' +
-      '<g data-atlas-view>' +
-      '<path class="atlas__land" d="' + M.land + '"/><path class="atlas__land atlas__land--plain" d="' + M.landPlain + '"/>' +
-      '<path class="atlas__shadow" d="' + M.outline + '"/>' +
-      '<g class="atlas__provs">' + provinces + "</g>" +
+      '<svg class="atlas__svg" viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="' + esc(t("mapLabel")) + '">' +
+      "<defs>" +
+      '<radialGradient id="atlas-sea" cx="50%" cy="35%" r="75%">' +
+      '<stop offset="0" style="stop-color:var(--atlas-sea-1)"/><stop offset="1" style="stop-color:var(--atlas-sea-2)"/></radialGradient>' +
+      '<linearGradient id="atlas-land" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" style="stop-color:var(--atlas-land-1)"/><stop offset="1" style="stop-color:var(--atlas-land-2)"/></linearGradient>' +
+      '<filter id="atlas-shadow" x="-10%" y="-10%" width="120%" height="130%">' +
+      '<feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1d2a48" flood-opacity=".28"/></filter>' +
+      "</defs>" +
+      '<g class="atlas__view" data-atlas-view>' +
+      '<rect class="atlas__sea" x="-60" y="-60" width="' + (W + 120) + '" height="' + (H + 120) + '"/>' +
+      '<path class="atlas__grid" d="' + grid + '"/>' +
+      '<path class="atlas__land" d="' + M.land + '"/>' +
+      '<path class="atlas__land atlas__land--plain" d="' + M.landPlain + '"/>' +
+      '<path class="atlas__base" d="' + M.outline + '" filter="url(#atlas-shadow)"/>' +
+      '<g class="atlas__provs">' + provs + "</g>" +
       '<path class="atlas__lakes" d="' + M.lakes + '"/>' +
       '<path class="atlas__outline" d="' + M.outline + '"/>' +
       '<g class="atlas__labels" aria-hidden="true">' + labels + "</g>" +
+      '<g class="atlas__pnames" aria-hidden="true">' + provNames + "</g>" +
       '<g class="atlas__markers">' + markers + "</g>" +
       "</g></svg>" +
       '<div class="atlas__tip" data-atlas-tip hidden></div>' +
-      '<div class="atlas__zoom">' +
-      '<button type="button" data-atlas-zoom="in" aria-label="' + esc(t("mapZoomIn")) + '" title="' + esc(t("mapZoomIn")) + '">+</button>' +
-      '<button type="button" data-atlas-zoom="out" aria-label="' + esc(t("mapZoomOut")) + '" title="' + esc(t("mapZoomOut")) + '">−</button>' +
-      '<button type="button" data-atlas-zoom="reset" aria-label="' + esc(t("mapReset")) + '" title="' + esc(t("mapReset")) + '">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4 4v4h4"/></svg></button>' +
-      '<button type="button" data-atlas-full aria-label="' + esc(t("mapFull")) + '" title="' + esc(t("mapFull")) + '">' +
-      '<svg class="atlas__ico-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg>' +
-      '<svg class="atlas__ico-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4v6H4M14 20v-6h6M4 4l6 6M20 20l-6-6"/></svg></button>' +
-      "</div>" +
-      '<p class="atlas__credit">' + esc(t("mapHint")) + "</p>" +
-      "</div>" +
-      "</div>";
+      '<p class="atlas__hint" aria-hidden="true">' + esc(t("mapHint")) + "</p>" +
+      '<div class="atlas__controls">' +
+      btn("data-atlas-zoom=\"in\"", t("mapZoomIn"), "M12 5v14M5 12h14") +
+      btn("data-atlas-zoom=\"out\"", t("mapZoomOut"), "M5 12h14") +
+      btn("data-atlas-zoom=\"reset\"", t("mapReset"), "M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5") +
+      btn("data-atlas-full", t("mapFull"), "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5") +
+      "</div></div></div>";
   }
 
   function card(node) {
@@ -490,8 +468,7 @@
           "</section>";
       }).join("");
     } else if (subpages.length) {
-      html += (body ? "" : phText(5)) + (page.number === HD.site.regionsChapter ? regionMap(subpages) : "") +
-        '<div class="card-grid card-grid--entry">' + subpages.map(card).join("") + "</div>";
+      html += (body ? "" : phText(5)) + '<div class="card-grid card-grid--entry">' + subpages.map(function (s) { return card(s); }).join("") + "</div>";
     } else if (!body) {
       html += phText(8) + ph("16x9") + phText(6) + phText(4);
     }
@@ -544,16 +521,6 @@
       tree(HD.structure.chapters, { open: function () { return false; } });
   }
 
-  function footerNav() {
-    return HD.site.groups.map(function (g) {
-      return '<div><p class="site-footer__group">' + esc(C.title(g)) + "</p><ul>" +
-        g.chapters.map(function (num) {
-          var ch = C.byNumber[num];
-          return '<li><a href="' + C.href.node(ch) + '"' + C.titleLangAttr(ch) + ">" + T(ch) + "</a></li>";
-        }).join("") + "</ul></div>";
-    }).join("");
-  }
-
   /* Willkommensseite vor der Startseite */
   function intro() {
     var words = C.title(HD.structure.book).split(" ");
@@ -589,30 +556,11 @@
       "</div></section>";
   }
 
-  function legal() {
-    var front = HD.front[C.state.lang] || HD.front[HD.site.defaultLang];
-    var printed = front.legal.map(function (block) {
-      return '<h3 class="legal-page__h" lang="tr">' + esc(block.title) + "</h3>" +
-        block.paragraphs.map(function (p) { return '<p lang="tr">' + esc(p) + "</p>"; }).join("");
-    }).join("");
-    return '<section class="legal-page container">' +
-      '<header class="toc-page__head">' +
-      '<p class="eyebrow">' + esc(C.title(HD.structure.book)) + "</p>" +
-      '<h1 tabindex="-1">' + esc(t("legalTitle")) + "</h1>" +
-      '<p class="lead">' + esc(t("legalLead")) + "</p></header>" +
-      '<div class="prose legal-page__body">' +
-      "<h2>" + esc(t("legalCopyTitle")) + "</h2><p>" + esc(t("footerCopy")) + "</p>" +
-      "<h2>" + esc(t("legalPrintTitle")) + "</h2><p class=\"muted\">" + esc(t("legalPrintNote")) + "</p>" +
-      '<div class="legal-page__print">' + printed + "</div>" +
-      "<h2>" + esc(t("legalImprintTitle")) + "</h2><p class=\"muted\">" + esc(t("legalImprintTodo")) + "</p>" +
-      "</div></section>";
-  }
-
   function notFound() {
     return '<section class="container notfound"><p class="eyebrow">404</p>' +
       '<h1 tabindex="-1">' + esc(t("notFound")) + "</h1><p class=\"lead\">" + esc(t("notFoundLead")) + "</p>" +
       '<p><a class="btn btn--primary" href="' + C.href.home() + '">' + esc(t("navHome")) + arrow() + "</a></p></section>";
   }
 
-  HD.views = { home: home, entry: entry, toc: toc, intro: intro, legal: legal, notFound: notFound, drawerNav: drawerNav, footerNav: footerNav };
+  HD.views = { home: home, entry: entry, toc: toc, intro: intro, notFound: notFound, drawerNav: drawerNav };
 })(window.HD);

@@ -18,11 +18,7 @@
     document.querySelector("[data-route-home]").setAttribute("href", C.href.home());
     document.querySelector('[data-nav="home"]').setAttribute("href", C.href.home());
     document.querySelector('[data-nav="toc"]').setAttribute("href", C.href.toc());
-    document.querySelector('[data-nav="regions"]').setAttribute("href", C.href.node(C.byNumber[HD.site.regionsChapter]));
-    document.querySelector("[data-intro-link]").setAttribute("href", C.href.intro());
-    document.querySelector("[data-legal-link]").setAttribute("href", C.href.legal());
     document.querySelector("[data-drawer-nav]").innerHTML = HD.views.drawerNav();
-    document.querySelector("[data-footer-nav]").innerHTML = HD.views.footerNav();
   }
 
   /* ---------- Routing ---------- */
@@ -48,7 +44,6 @@
     if (route.view === "home") html = HD.views.home();
     else if (route.view === "intro") html = HD.views.intro();
     else if (route.view === "toc") { html = HD.views.toc(); docTitle = t("navToc") + " – " + docTitle; }
-    else if (route.view === "legal") { html = HD.views.legal(); docTitle = t("legalTitle") + " – " + docTitle; }
     else if (route.view === "entry") {
       html = HD.views.entry(route.page);
       docTitle = route.page.number + " " + C.title(route.page) + " – " + docTitle;
@@ -80,9 +75,7 @@
   }
 
   function setActiveNav(route) {
-    var regions = C.byNumber[HD.site.regionsChapter];
-    var inRegions = route.view === "entry" && (route.page === regions || route.page.parent === regions);
-    var active = route.view === "home" ? "home" : route.view === "toc" ? "toc" : inRegions ? "regions" : null;
+    var active = route.view === "home" ? "home" : route.view === "toc" ? "toc" : null;
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
       if (a.dataset.nav === active) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -156,6 +149,31 @@
       if (route.section) { e.preventDefault(); scrollToSection(route.section, true); }
     }
   });
+
+  /* ---------- Hell/Dunkel ---------- */
+  var themeBtn = document.querySelector("[data-theme-toggle]");
+  var darkQuery = matchMedia("(prefers-color-scheme: dark)");
+
+  function setTheme(theme, store) {
+    document.documentElement.dataset.theme = theme;
+    themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    if (store) {
+      try { localStorage.setItem("hd-theme", theme); } catch (err) { /* z. B. privater Modus */ }
+    }
+  }
+
+  function storedTheme() {
+    try { return localStorage.getItem("hd-theme"); } catch (err) { return null; }
+  }
+
+  setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
+  themeBtn.addEventListener("click", function () {
+    setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+  });
+  /* Ohne eigene Wahl folgt die Seite der Systemeinstellung */
+  var onSystemChange = function (e) { if (!storedTheme()) setTheme(e.matches ? "dark" : "light", false); };
+  if (darkQuery.addEventListener) darkQuery.addEventListener("change", onSystemChange);
+  else if (darkQuery.addListener) darkQuery.addListener(onSystemChange);
 
   /* ---------- Start ---------- */
   document.addEventListener("click", function (e) {

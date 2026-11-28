@@ -7,31 +7,24 @@ HD.front = {
     portrait: { src: "assets/img/niyazi-kilic.jpeg", width: 577, height: 715, alt: "Niyazi Kılıç" },
     author: "Niyazi Kılıç",
     bio: [
-      "1961 Doğumlu olan Niyazi Kılıç, memleketi Erzurum Aşkale’dir. Öğrenim ve eğitimini Ankara’da yapan Niyazi Kılıç, Halk danslarına 1975 yılında başladı. Halk dansları üzerine çok yoğun bir şekilde çalışırken, bu esnada Milli Eğitim Bakanlığına bağlı İlk, Orta ve Liselerde Eğiticilik yaparken, aynı zamanda Halk dansları konusunda araştırmaları olan Niyazi Kılıç yurt içi uluslararası festivallere defalarca katılmış ve bunlar arasında; Samsun, Giresun, Ordu, Trabzon, Rize, Artvin, Erzurum, Afyon, Kütahya, Çorum, Zonguldak İzmit, Adapazarı, Nevşehir, Kayseri, Mersin, İskenderun, Denizli, Muğla, Aydın, Antalya, İzmir, Çanakkale, Kırşehir ve Eskişehir’dir. Halk dansları Hocalarının baskılarıyla Kültür ve Turizm Bakanlığı’nın Devlet Halk dansları Topluluğuna girmeyi hak kazanarak Profesyonel olarak göreve başlamış ve bununla paralel olarak Hacettepe Üniversitesi, ODTÜ ve Gazi Üniversite’lerinde Eğitmenlik yapan Niyazi Kılıç, kendi ifadesiyle kendi sininde Hocası olan Hacettepe Üniversitesi Müzikoloji bölüm başkanı ve Öğretim üyesi Prof. Dr. Cemil Demirsipahi’den Halkbilimi konusunda çok şeyler öğrendiğini ve kendisini geliştirdiğini söyler. Devlet Halk dansları Topluluğu ile bir çok yurt dışı hizmetlerinde bulunmuş ve bulunduğu ülkeler arasında ; ( Pakistan, Hindistan, Bangladeş, Endonezya, Malezya, Çin, Taylan, Singapur, Urumçi Uygur özerk bölgesi (Çin ), Hong Kong, Güney Kore, Japonya, B. A. E Abu Dabi, Suudi Arabistan ve Mısır ) Avrupa’da ise (Bulgaristan, Macaristan, Avusturya, Almanya, Hollanda, Belçika, Fransa, İtalya ve Lüksemburg ) Gülten Kılıç hanımefendi ile Evlendikten sonra, 1988 yılının sonlarında Almanya’ya gelmiş, Berkay ve Güney isimli iki erkek evlada sahip olan Niyazi Kılıç, halen Almanya’da yaşamaktadır."
+      "1961 doğumlu Niyazi Kılıç’ın memleketi Erzurum Aşkale’dir. Öğrenimini ve eğitimini Ankara’da tamamlayan Niyazi Kılıç, halk danslarına 1975 yılında başladı. Halk dansları üzerine yoğun bir şekilde çalışırken bir yandan Millî Eğitim Bakanlığına bağlı ilkokul, ortaokul ve liselerde eğiticilik yapmış, bir yandan da halk dansları konusunda araştırmalar yürütmüştür. Yurt içinde düzenlenen uluslararası festivallere defalarca katılmıştır; bu festivallerin yapıldığı yerler arasında Samsun, Giresun, Ordu, Trabzon, Rize, Artvin, Erzurum, Afyon, Kütahya, Çorum, Zonguldak, İzmit, Adapazarı, Nevşehir, Kayseri, Mersin, İskenderun, Denizli, Muğla, Aydın, Antalya, İzmir, Çanakkale, Kırşehir ve Eskişehir bulunmaktadır. Halk dansları hocalarının ısrarı üzerine Kültür ve Turizm Bakanlığı Devlet Halk Dansları Topluluğuna girmeye hak kazanarak profesyonel olarak göreve başlamış, buna paralel olarak Hacettepe Üniversitesi, ODTÜ ve Gazi Üniversitesinde eğitmenlik yapmıştır. Niyazi Kılıç, kendi ifadesiyle, hocası olan Hacettepe Üniversitesi Müzikoloji Bölüm Başkanı ve öğretim üyesi Prof. Dr. Cemil Demirsipahi’den halkbilimi konusunda çok şey öğrendiğini ve kendini geliştirdiğini söyler. Devlet Halk Dansları Topluluğu ile birçok yurt dışı görevinde bulunmuştur. Gittiği ülkeler arasında Pakistan, Hindistan, Bangladeş, Endonezya, Malezya, Çin, Tayland, Singapur, Urumçi (Sincan Uygur Özerk Bölgesi, Çin), Hong Kong, Güney Kore, Japonya, Birleşik Arap Emirlikleri (Abu Dabi), Suudi Arabistan ve Mısır; Avrupa’da ise Bulgaristan, Macaristan, Avusturya, Almanya, Hollanda, Belçika, Fransa, İtalya, Arnavutluk, Lüksemburg ve eski adıyla Yugoslavya yer almaktadır. Gülten Kılıç Hanımefendi ile evlendikten sonra 1988 yılının sonlarında Almanya’ya gelen, Berkay ve Güney adında iki oğlu olan Niyazi Kılıç, hâlen Almanya’da yaşamaktadır."
     ],
     preface: {
       title: "Önsöz",
       paragraphs: [
-        "Halk dansları üzerine yapmış olduğum araştırmalar neticesinde, o kadar değerli kaynaklara ulaştım ki Kültür ve Turizm Bakanlığı’nın Halk dansları üzerine çok yoğun ve titiz çalışmaları, Milli Eğitim Bakanlığı’nın konuya olan duyarlı çalışmaları, Üniversitelerde Halk dansları üzerine Doktora, Yüksek lisans ve Tez çalışmaları, Halk dansları camiasında çok değerli eğitmenlerin derleme çalışmalarından, Halk dansları Dernek’lerinin halk danslarına olan derleme katkıları, Ayrıca halk dansları üzerine çok çalışmış ve çok emek vermiş fakat aramızda olmayan üstatlara bu çalışmalarından dolayı, benim için özel yerleri olan Halkbilimi ile ilgili son derece geniş ve en ince ayrıntısına kadar araştırmaları olan büyük yazarlar ve üstatlar.",
-        "Benimde hocalarım olan Hacettepe Üniversitesi Güzel Sanatlar Enstitüsü Müzikoloji Bölüm Başkanı ve Öğretim Üyesi Prof. Dr. **CEMİL DEMİRSİPAHİ**, Kültür ve Turizm Bakanlığı Devlet Halk dansları Müdürü **MUSTAFA TURAN** ve **SAMİ İŞEL**, Koreograf ve Sanat Yönetmeni **DUYGU AYKAL**, Erzurum ve Bitlis Yöresi danslarının büyük çalıştırıcısı ve dans üstadı **SEYİT KIRMIZI**, Araştırmacı, Derlemeci ve Artvin Halk danslarının üstadı **NAİL TAN**, Muğla yöresi Zeybeği üzerine kapsamlı araştırmaları ve derlemeleri olan Muğla Halk dansları Eğitmeni ve üstadı **BEKİR NALBANTOĞLU**, Adıyaman Halk danslarının büyük çalıştırıcısı **HAMZA ÇİVİ,** Gaziantep Yöresi Halk dansları Eğitmeni **ULVİ CAN,** ve diğer Hocalarıma ayrı ayrı Teşekkürlerimi sunuyorum."
+        "Halk dansları üzerine yaptığım araştırmalar neticesinde çok değerli kaynaklara ulaştım: Kültür ve Turizm Bakanlığının halk dansları üzerine yoğun ve titiz çalışmaları, Millî Eğitim Bakanlığının konuya duyarlı çalışmaları, üniversitelerde halk dansları üzerine yapılan doktora ve yüksek lisans tez çalışmaları, halk dansları camiasındaki çok değerli eğitmenlerin derlemeleri ve halk dansları derneklerinin derleme katkıları. Ayrıca halk dansları üzerine çok çalışmış, çok emek vermiş ancak artık aramızda olmayan üstatlara ve benim için ayrı bir yeri olan, halkbilimi alanında son derece geniş ve en ince ayrıntısına kadar araştırmalar yapmış büyük yazarlara bu çalışmalarından dolayı minnettarım.",
+        "Benim de hocalarım olan Hacettepe Üniversitesi Güzel Sanatlar Enstitüsü Müzikoloji Bölüm Başkanı ve Öğretim Üyesi Prof. Dr. **CEMİL DEMİRSİPAHİ**’ye, Kültür ve Turizm Bakanlığı Devlet Halk Dansları Müdürleri **MUSTAFA TURAN**’a ve **SAMİ İŞEL**’e, Koreograf ve Sanat Yönetmeni **DUYGU AYKAL**’a, Erzurum ve Bitlis yöresi danslarının büyük çalıştırıcıları ve dans üstatları **FATİN EREN**’e ve **SEYİT KIRMIZI**’ya, araştırmacı, derlemeci ve Artvin halk danslarının üstadı **NAİL TAN**’a, Muğla yöresi zeybekleri üzerine kapsamlı araştırmaları ve derlemeleri olan Muğla halk dansları eğitmeni ve üstadı **BEKİR NALBANTOĞLU**’na, Adıyaman halk danslarının büyük çalıştırıcısı **HAMZA ÇİVİ**’ye, Gaziantep yöresi halk dansları eğitmeni **ULVİ CAN**’a ve diğer hocalarıma ayrı ayrı teşekkürlerimi sunarım."
       ],
-      signature: ["NİYAZİ KILIÇ", "Halk Dansları Eğitmen ve Yönetici"]
+      signature: ["NİYAZİ KILIÇ", "Halk Dansları Eğitmeni ve Yöneticisi"]
     },
-    legal: [
-      {
-        title: "İlgililerin Dikkatine",
-        paragraphs: [
-          "Bu Kitap, 6279 sayılı yasa gereğince, Çoğaltılmış Fikir ve Sanat Eserlerini Derleme Kanununa dayanılarak hazırlanmıştır.",
-          "Derleme Kanunu Yasası gereğince KÜLTÜR VE TURİZM BAKANLIĞI Tarafından Uygulanmaktadır."
-        ]
-      },
-      {
-        title: "UYARI",
-        paragraphs: [
-          "Bu Kitap’ı Hazırlayandan izinsiz olarak kurum, kuruluş veya kişiler tarafından, kısmen veya bölüm ya da tamamının, Kopyalanması, çoğaltılması veya tekrar baskıya alınması Kanunen yasaktır. Aksine hareket edenlerin 6279, 2936 ve 3257 sayılı yasalar gereğince suç sayılmaktadır."
-        ]
-      }
-    ]
+    notice: {
+      title: "İlgililerin Dikkatine",
+      paragraphs: [
+        "Bu Kitap, 6279 sayılı yasa gereğince, Çoğaltılmış Fikir ve Sanat Eserlerini Derleme Kanununa dayanılarak hazırlanmıştır.",
+        "Derleme Kanunu Yasası gereğince KÜLTÜR VE TURİZM BAKANLIĞI Tarafından Uygulanmaktadır.",
+        "Bu kitap hazırlanırken, halkdansları konusunda, çok sayıda arşivler, kitaplar, araştırmalar, yayınlar, dergiler ve derlemeler olduğundan dolayı, gençliğin, temel bilgileri bir arada bulabilmeleri için onlar adına çalışmalar yapıp bu Kitap hazırlanmıştır. Hazırlanırken, kitap, dergi, arşiv, araştırma ve derlemelerde bulunan, kaynak bilgiler, olduğu gibi alınmış, orijinaline dokunulmamıştır."
+      ]
+    }
   },
   en: null
 };
