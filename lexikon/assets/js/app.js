@@ -12,6 +12,9 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
       el.textContent = t(el.dataset.i18n);
     });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (el) {
+      el.setAttribute("aria-label", t(el.dataset.i18nAria));
+    });
     Array.prototype.forEach.call(document.querySelectorAll("[data-book-title]"), function (el) {
       el.textContent = C.title(HD.structure.book);
     });
@@ -32,11 +35,16 @@
   function render() {
     var route = C.parseHash(location.hash);
     var langChanged = route.lang !== C.state.lang;
+    /* Reiner Sprachwechsel auf derselben Seite: Scrollposition beibehalten */
+    var keepScroll = langChanged && current.view === route.view && current.page === (route.page || null)
+      ? window.scrollY : null;
     C.state.lang = route.lang;
     if (langChanged || !current.view) applyStaticI18n();
+    updateLangSwitcher();
 
     if (route.view === "entry" && current.view === "entry" && current.page === route.page && !langChanged) {
       scrollToSection(route.section, true);
+      HD.search.applyPending();
       return;
     }
 
@@ -66,12 +74,13 @@
     if (route.section) {
       requestAnimationFrame(function () { scrollToSection(route.section, false); });
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo(0, keepScroll || 0);
     }
-    if (!first) {
+    if (!first && keepScroll === null) {
       var h1 = app.querySelector("h1");
       if (h1) h1.focus({ preventScroll: true });
     }
+    HD.search.applyPending();
   }
 
   function setActiveNav(route) {
@@ -85,6 +94,7 @@
   /* ---------- Seitenspezifische Bedienelemente ---------- */
   function bindPage() {
     HD.atlas.mount(app);
+    HD.lightbox.mount(app);
     var filter = app.querySelector("[data-toc-filter]");
     if (filter) {
       var rootList = app.querySelector(".tree");
@@ -175,6 +185,78 @@
   if (darkQuery.addEventListener) darkQuery.addEventListener("change", onSystemChange);
   else if (darkQuery.addListener) darkQuery.addListener(onSystemChange);
 
+  /* ---------- Sprache ---------- */
+  var langBox = document.querySelector("[data-lang]");
+  var langBtn = langBox.querySelector("[data-lang-toggle]");
+  var langMenu = langBox.querySelector("[data-lang-menu]");
+  var langNames = HD.site.languageNames || {};
+
+  function storedLang() {
+    var lang;
+    try { lang = localStorage.getItem("hd-lang"); } catch (err) { return null; }
+    return HD.site.languages.indexOf(lang) >= 0 ? lang : null;
+  }
+
+  /* Gleiche Seite in einer anderen Sprache: nur das Sprachpräfix der Adresse tauschen */
+  function langHref(lang) {
+    var parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+    if (HD.site.languages.indexOf(parts[0]) >= 0) parts.shift();
+    return "#/" + [lang].concat(parts).join("/");
+  }
+
+  function updateLangSwitcher() {
+    var lang = C.state.lang;
+    langBox.querySelector("[data-lang-code]").textContent = lang.toUpperCase();
+    langBox.querySelector("[data-lang-label]").textContent = t("language") + ": " + (langNames[lang] || lang);
+    langBtn.title = t("language");
+    langMenu.setAttribute("aria-label", t("language"));
+    langMenu.innerHTML = HD.site.languages.map(function (code) {
+      return '<li><a href="' + C.esc(langHref(code)) + '" hreflang="' + code + '" lang="' + code + '" data-lang-option="' + code + '"' +
+        (code === lang ? ' aria-current="true"' : "") + ">" +
+        '<span>' + C.esc(langNames[code] || code) + '</span><span class="lang-menu__code" aria-hidden="true">' + code.toUpperCase() + "</span></a></li>";
+    }).join("");
+  }
+
+  function openLangMenu() {
+    langMenu.hidden = false;
+    langBtn.setAttribute("aria-expanded", "true");
+    var active = langMenu.querySelector('[aria-current="true"]') || langMenu.querySelector("a");
+    if (active) active.focus({ preventScroll: true });
+  }
+
+  function closeLangMenu(focusBtn) {
+    if (langMenu.hidden) return;
+    langMenu.hidden = true;
+    langBtn.setAttribute("aria-expanded", "false");
+    if (focusBtn) langBtn.focus({ preventScroll: true });
+  }
+
+  langBtn.addEventListener("click", function () {
+    if (langMenu.hidden) openLangMenu(); else closeLangMenu(false);
+  });
+  langMenu.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-lang-option]");
+    if (!a) return;
+    try { localStorage.setItem("hd-lang", a.dataset.langOption); } catch (err) { /* z. B. privater Modus */ }
+    closeLangMenu(true);
+  });
+  langMenu.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    var links = Array.prototype.slice.call(langMenu.querySelectorAll("a"));
+    var i = links.indexOf(document.activeElement);
+    e.preventDefault();
+    links[(i + (e.key === "ArrowDown" ? 1 : links.length - 1)) % links.length].focus({ preventScroll: true });
+  });
+  document.addEventListener("click", function (e) {
+    if (!langBox.contains(e.target)) closeLangMenu(false);
+  });
+  langBox.addEventListener("focusout", function (e) {
+    if (e.relatedTarget && !langBox.contains(e.relatedTarget)) closeLangMenu(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !langMenu.hidden) closeLangMenu(true);
+  });
+
   /* ---------- Start ---------- */
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-intro-enter]")) {
@@ -184,14 +266,23 @@
 
   function shouldShowIntro() {
     var route = C.parseHash(location.hash);
-    if (route.view !== "home" || HD.site.intro === "off") return false;
+    if (HD.site.intro === "off" || route.view === "intro") return false;
     if (HD.site.intro === "always") return true;
+    if (route.view !== "home") return false;
     try { return !localStorage.getItem("hd-intro-seen"); } catch (err) { return false; }
   }
 
   HD.search.init();
   window.addEventListener("hashchange", render);
+  /* Adresse ohne Sprachpräfix: gespeicherte Sprachwahl verwenden */
+  var startLang = storedLang();
+  var hashLang = location.hash.replace(/^#\/?/, "").split("/")[0];
+  if (HD.site.languages.indexOf(hashLang) >= 0) C.state.lang = hashLang;
+  else if (startLang) {
+    C.state.lang = startLang;
+    if (location.hash.replace(/^#\/?/, "")) history.replaceState(null, "", langHref(startLang));
+  }
   if (shouldShowIntro()) history.replaceState(null, "", C.href.intro());
-  else if (!location.hash) history.replaceState(null, "", C.href.home());
+  else if (!location.hash.replace(/^#\/?/, "")) history.replaceState(null, "", C.href.home());
   render();
 })(window.HD);

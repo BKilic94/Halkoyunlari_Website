@@ -312,9 +312,11 @@
     function f1(n) { return n.toFixed(1); }
 
     var provRegion = {}, tips = {}, shortNames = {};
+    /* Ortsname für die Kartenbeschriftung: erstes Wort des türkischen Titels (z. B. "Bitlis yöresi" → "Bitlis") */
+    function placeName(r) { return (r.title[HD.site.defaultLang] || C.title(r)).split(" ")[0]; }
     regions.forEach(function (r) {
       tips[r.number] = C.title(r);
-      shortNames[C.title(r).split(" ")[0]] = true;
+      shortNames[placeName(r)] = true;
       (HD.site.regionProvinces[r.number] || []).forEach(function (name) { provRegion[name] = r.number; });
     });
 
@@ -350,7 +352,7 @@
       if (!geo) return "";
       var p = xy(geo);
       var end = p[0] > W * 0.82 || (HD.site.regionLabelLeft || []).indexOf(r.number) >= 0;
-      var short = C.title(r).split(" ")[0];
+      var short = placeName(r);
       return '<a class="atlas__marker" href="' + C.href.node(r) + '" data-region="' + r.number + '"' +
         ' transform="translate(' + f1(p[0]) + " " + f1(p[1]) + ')" aria-label="' + T(r) + '">' +
         '<g class="atlas__pin" style="--i:' + i + '">' +
@@ -428,7 +430,7 @@
 
     html +=
       '<header class="entry__header container">' +
-      '<nav class="crumbs" aria-label="Breadcrumb"><ol>' +
+      '<nav class="crumbs" aria-label="' + esc(t("breadcrumb")) + '"><ol>' +
       '<li><a href="' + C.href.home() + '">' + esc(t("navHome")) + "</a></li>" +
       trail.map(function (a) {
         return '<li><a href="' + C.href.node(a) + '">' + esc(a.number) + " " + T(a) + "</a></li>";
@@ -528,7 +530,7 @@
     var topics = HD.structure.chapters.map(function (ch) {
       var subs = C.subpagesOf(ch).length;
       var meta = !subs ? "" : ch.number === regionsNum
-        ? subs + " " + t("statRegions").toLocaleLowerCase(C.state.lang)
+        ? t("regionsCount", { n: subs })
         : t("subheadings", { n: subs });
       return '<li class="intro-topic"><a href="' + C.href.node(ch) + '" data-intro-enter>' +
         '<span class="num">' + esc(ch.number) + "</span>" +

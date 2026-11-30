@@ -4,23 +4,26 @@ window.HD = window.HD || {};
 
 HD.site = {
   defaultLang: "tr",
-  languages: ["tr", "en"],
+  languages: ["tr", "en", "de"],
+  /* Anzeigenamen im Sprachschalter (immer in der jeweiligen Sprache selbst) */
+  languageNames: { tr: "Türkçe", en: "English", de: "Deutsch" },
 
-  /* Willkommensseite beim Aufruf der Startadresse: "first-visit" (nur beim ersten Besuch), "always" oder "off" */
-  intro: "first-visit",
+  /* Willkommensseite beim Öffnen der Website: "always" (bei jedem Aufruf, egal welche Adresse),
+     "first-visit" (nur beim ersten Besuch der Startadresse) oder "off" */
+  intro: "always",
 
   /* Thematische Gruppen für die Startseite */
   groups: [
     { id: "kavramlar", chapters: ["1", "2", "3", "4", "5", "6", "7", "8"],
-      title: { tr: "Kavramlar ve tarih", en: "Concepts and history" } },
+      title: { tr: "Kavramlar ve tarih", en: "Concepts and history", de: "Begriffe und Geschichte" } },
     { id: "bicimler", chapters: ["9", "10", "14", "15", "16", "17"],
-      title: { tr: "Biçimler ve türler", en: "Forms and genres" } },
+      title: { tr: "Biçimler ve türler", en: "Forms and genres", de: "Formen und Gattungen" } },
     { id: "etkenler", chapters: ["11", "12", "13"],
-      title: { tr: "Etkenler", en: "Influences" } },
+      title: { tr: "Etkenler", en: "Influences", de: "Einflüsse" } },
     { id: "kurumlar", chapters: ["18", "19"],
-      title: { tr: "Eğitim ve kurumlar", en: "Education and institutions" } },
+      title: { tr: "Eğitim ve kurumlar", en: "Education and institutions", de: "Ausbildung und Institutionen" } },
     { id: "yoreler", chapters: ["20"],
-      title: { tr: "Yöreler", en: "Regions" } }
+      title: { tr: "Yöreler", en: "Regions", de: "Regionen" } }
   ],
 
   /* Kapitel, deren Unterkapitel als Karten-Reihe auf der Startseite erscheinen */
@@ -55,17 +58,17 @@ HD.site = {
 
   /* Beschriftungen von Meeren und Nachbarländern (Längengrad, Breitengrad) */
   mapLabels: [
-    { kind: "sea", at: [34.6, 42.15], name: { tr: "Karadeniz", en: "Black Sea" } },
-    { kind: "sea", at: [31.2, 35.75], name: { tr: "Akdeniz", en: "Mediterranean Sea" } },
-    { kind: "sea", at: [24.5, 37.6], anchor: "start", name: { tr: "Ege Denizi", en: "Aegean Sea" } },
-    { kind: "sea-sm", at: [28.15, 40.72], name: { tr: "Marmara", en: "Marmara" } },
-    { kind: "land", at: [25.9, 42.3], name: { tr: "Bulgaristan", en: "Bulgaria" } },
-    { kind: "land", at: [24.6, 41.2], anchor: "start", name: { tr: "Yunanistan", en: "Greece" } },
-    { kind: "land", at: [43.4, 42.05], name: { tr: "Gürcistan", en: "Georgia" } },
-    { kind: "land", at: [45.55, 40.5], anchor: "end", name: { tr: "Ermenistan", en: "Armenia" } },
-    { kind: "land", at: [45.45, 37.55], anchor: "end", name: { tr: "İran", en: "Iran" } },
-    { kind: "land", at: [43.4, 36.25], name: { tr: "Irak", en: "Iraq" } },
-    { kind: "land", at: [38.6, 35.8], name: { tr: "Suriye", en: "Syria" } },
-    { kind: "land", at: [33.25, 35.05], name: { tr: "Kıbrıs", en: "Cyprus" } }
+    { kind: "sea", at: [34.6, 42.15], name: { tr: "Karadeniz", en: "Black Sea", de: "Schwarzes Meer" } },
+    { kind: "sea", at: [31.2, 35.75], name: { tr: "Akdeniz", en: "Mediterranean Sea", de: "Mittelmeer" } },
+    { kind: "sea", at: [24.5, 37.6], anchor: "start", name: { tr: "Ege Denizi", en: "Aegean Sea", de: "Ägäis" } },
+    { kind: "sea-sm", at: [28.15, 40.72], name: { tr: "Marmara", en: "Marmara", de: "Marmarameer" } },
+    { kind: "land", at: [25.9, 42.3], name: { tr: "Bulgaristan", en: "Bulgaria", de: "Bulgarien" } },
+    { kind: "land", at: [24.6, 41.2], anchor: "start", name: { tr: "Yunanistan", en: "Greece", de: "Griechenland" } },
+    { kind: "land", at: [43.4, 42.05], name: { tr: "Gürcistan", en: "Georgia", de: "Georgien" } },
+    { kind: "land", at: [45.55, 40.5], anchor: "end", name: { tr: "Ermenistan", en: "Armenia", de: "Armenien" } },
+    { kind: "land", at: [45.45, 37.55], anchor: "end", name: { tr: "İran", en: "Iran", de: "Iran" } },
+    { kind: "land", at: [43.4, 36.25], name: { tr: "Irak", en: "Iraq", de: "Irak" } },
+    { kind: "land", at: [38.6, 35.8], name: { tr: "Suriye", en: "Syria", de: "Syrien" } },
+    { kind: "land", at: [33.25, 35.05], name: { tr: "Kıbrıs", en: "Cyprus", de: "Zypern" } }
   ]
 };
